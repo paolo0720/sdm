@@ -63,13 +63,13 @@ public class TermFrequencyBuilder {
     }
 
     public static Map<String, Integer> countTerms(String title) throws URISyntaxException, IOException {
-        System.out.println("Starting: " + title);
+        IO.println("Starting: " + title);
         long startTime = System.currentTimeMillis();
         URL url = new URI("http://127.0.0.1:8080/" + title).toURL();
         TermFrequencyBuilder termFrequencyBuilder = new TermFrequencyBuilder();
         TermFrequency termFrequency = termFrequencyBuilder.build(url);
         long endTime = System.currentTimeMillis();
-        System.out.println("Finished: " + title + " time: " + (endTime - startTime) + " ms");
+        IO.println("Finished: " + title + " time: " + (endTime - startTime) + " ms");
         return termFrequency.map();
     }
 

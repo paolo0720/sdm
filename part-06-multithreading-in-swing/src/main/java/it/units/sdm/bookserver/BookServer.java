@@ -1,4 +1,4 @@
-package it.units.sdm.termfrequency;
+package it.units.sdm.bookserver;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -33,7 +33,7 @@ public class BookServer {
             URI requestURI = exchange.getRequestURI();
             exchange.sendResponseHeaders(200, 0);
             byte[] buffer = new byte[8192];
-            InputStream resourceAsStream = getClass().getClassLoader().getResourceAsStream("it/units/sdm" + requestURI.getPath() + ".txt");
+            InputStream resourceAsStream = getClass().getResourceAsStream(requestURI.getPath().substring(1) + ".txt");
             try (InputStream is = new BufferedInputStream(Objects.requireNonNull(resourceAsStream))) {
                 int read;
                 while ((read = is.read(buffer)) != -1) {

@@ -11,7 +11,7 @@ import java.util.concurrent.Executors;
 public class TasksThatCompute {
 
     private static String read(String title) throws IOException {
-        try (InputStream resourceAsStream = TasksThatCompute.class.getClassLoader().getResourceAsStream("it/units/sdm/" + title + ".txt")) {
+        try (InputStream resourceAsStream = TasksThatCompute.class.getResourceAsStream("/it/units/sdm/bookserver/" + title + ".txt")) {
             return new String(resourceAsStream.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
