@@ -22,7 +22,6 @@ public class ParallelAnalysis {
                 "TheMemoriesOfSherlockHolmes",
                 "HisLastBow");
         try (ExecutorService executor = Executors.newFixedThreadPool(4)) {
-        //try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
             List<Future<Map<String, Integer>>> futures = new ArrayList<>();
             for (String book : books) {
                 futures.add(executor.submit(() -> countTerms(book)));
@@ -33,15 +32,15 @@ public class ParallelAnalysis {
                 future.get().forEach((term, n) -> total.merge(term, n, Integer::sum));
             }
 
-            TreeMap<String, Integer> sorted = new TreeMap<>((o1, o2) -> total.get(o2) - total.get(o1) == 0 ? o1.compareTo(o2) : total.get(o2) - total.get(o1));
+            Map<String, Integer> sorted = new TreeMap<>((o1, o2) -> total.get(o2) - total.get(o1) == 0 ? o1.compareTo(o2) : total.get(o2) - total.get(o1));
             sorted.putAll(total);
 
             long t1 = System.currentTimeMillis();
-            System.out.println("Total time taken: " + (t1 - t0) + "ms");
+            IO.println("Total time taken: " + (t1 - t0) + "ms");
 
             sorted.entrySet().stream()
                     .limit(5)
-                    .forEach(entry -> System.out.println(entry.getKey() + ": " + entry.getValue()));
+                    .forEach(entry -> IO.println(entry.getKey() + ": " + entry.getValue()));
 
         }
 

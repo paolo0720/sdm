@@ -1,4 +1,4 @@
-package it.units.sdm.termfrequency.swingmultithreading;
+package it.units.sdm.termfrequency.executor;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -79,8 +79,6 @@ public class ExecutorAnalysis {
 
     static void main() throws UnsupportedLookAndFeelException, ClassNotFoundException, InstantiationException, IllegalAccessException {
         UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        SwingUtilities.invokeLater(() -> {
-            new ExecutorAnalysis().buildAndShow();
-        });
+        SwingUtilities.invokeLater(() -> new ExecutorAnalysis().buildAndShow());
     }
 }
